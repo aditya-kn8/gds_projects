@@ -1,5 +1,6 @@
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import lit, col, when, to_date, year, month, weekofyear,regexp_extract,concat_ws,expr
+# Test trigger for GitHub Actions
 
 # Initialize Spark
 spark = SparkSession.builder.appName("Marketplace Orders ETL").getOrCreate()
@@ -113,5 +114,6 @@ combined_df = combined_df.na.drop(subset=["primary_key", "order_date", "sku"])
 # =============================
 #combined_df.write.mode("overwrite").parquet("output/processed_marketplace_orders/")
 combined_df.write.mode("overwrite").parquet(rf"s3://test-gds-bootcamp-de/acefour_project/")
+
 
 print("✅ Enhanced ETL complete with transformations.")
