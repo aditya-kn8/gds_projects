@@ -1,0 +1,26 @@
+name: Deploy Glue Scripts to S3
+
+on:
+  push:
+    paths:
+      - '**.py'      # Only run if a .py file is changed
+      - '*/**.py'    # Includes files in subfolders
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v3
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: eu-north-1   # Or your bucket's region
+
+      - name: Upload all scripts to S3 target folder
+        run: |
+          aws s3 cp . s3://test-gds-bootcamp-de/acefour_project/marketplace_pyspark_code/ --recursive --exclude ".git/*" --exclude ".github/*"
